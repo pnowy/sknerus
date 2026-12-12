@@ -281,7 +281,7 @@ Everything else is configured from the `/settings` page, grouped into tabs (the 
 **General**
 
 - **Currency** — set the primary display currency
-- **Exchange Rate Provider** — choose between Frankfurter (31 major currencies, no setup) or ExchangeRate-API (165 currencies including MVR, THB, etc. — requires a free API key)
+- **Exchange Rate Provider** — choose between Frankfurter (31 major currencies, no setup) or ExchangeRate-API (165 currencies including MVR, THB, etc. — requires a free API key). If the selected provider fails or times out (10 s), the other one is tried: Frankfurter whenever ExchangeRate-API is selected, ExchangeRate-API (when a key is set) only for today's rate, because it has no historical rates
 - **Fiscal Start Day** — day of month that begins a new fiscal period (default: 1st)
 - **Additional Currencies** — currencies available when adding a transaction (exchange rates resolved automatically)
 - **Plugins** — enable optional features such as vehicle or subscription tracking. See the [Plugins](#plugins) section above for details.

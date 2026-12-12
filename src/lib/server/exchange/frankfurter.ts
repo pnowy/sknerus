@@ -1,4 +1,4 @@
-import type { ExchangeRateProvider } from './types'
+import { type ExchangeRateProvider, FETCH_TIMEOUT_MS } from './types'
 
 const SUPPORTED = new Set([
   'AUD',
@@ -34,6 +34,9 @@ const SUPPORTED = new Set([
 ])
 
 export class FrankfurterProvider implements ExchangeRateProvider {
+  readonly name = 'Frankfurter'
+  readonly historical = true
+
   async fetchRate(date: string, from: string, to: string): Promise<number> {
     const unsupported = [from, to].filter((c) => !SUPPORTED.has(c))
     if (unsupported.length > 0) {
@@ -41,7 +44,9 @@ export class FrankfurterProvider implements ExchangeRateProvider {
         `Frankfurter does not support ${unsupported.join(', ')}. Switch to ExchangeRate-API provider in Settings for wider currency coverage.`
       )
     }
-    const res = await fetch(`https://api.frankfurter.dev/v1/${date}?base=${from}&symbols=${to}`)
+    const res = await fetch(`https://api.frankfurter.dev/v1/${date}?base=${from}&symbols=${to}`, {
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    })
     if (!res.ok) throw new Error(`Frankfurter fetch failed: ${res.status}`)
     const json = (await res.json()) as { rates: Record<string, number> }
     const rate = json.rates[to]
